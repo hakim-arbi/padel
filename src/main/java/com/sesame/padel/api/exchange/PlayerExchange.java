@@ -1,5 +1,6 @@
 package com.sesame.padel.api.exchange;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -17,4 +18,7 @@ public class PlayerExchange {
 
   @Min(0)
   private int ranking;
+
+  @Email
+  private String email;
 }

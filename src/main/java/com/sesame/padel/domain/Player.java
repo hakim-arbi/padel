@@ -19,5 +19,8 @@ public class Player {
   private String name;
 
   private int ranking;
+
+  @Column(unique = true)
+  private String email;
 }
 
