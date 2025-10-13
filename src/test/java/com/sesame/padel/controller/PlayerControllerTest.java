@@ -30,4 +30,17 @@ class PlayerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Hamdi"));
     }
+
+    @Test
+    void testCreatePlayerWithEmail() throws Exception {
+        String json = """
+        { "name": "Ammar", "ranking": 2, "email": "ammar@padel.com" }
+        """;
+
+        mockMvc.perform(post("/api/v1/players")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("karim@padel.com"));
+    }
 }

@@ -49,9 +49,9 @@ public class PlayerService {
   }
 
   private PlayerExchange toExchange(Player player) {
-    return PlayerExchange.builder().id(player.getId()).name(player.getName()).ranking(player.getRanking()).build();
+    return PlayerExchange.builder().id(player.getId()).name(player.getName()).email(player.getEmail()).ranking(player.getRanking()).build();
   }
   private Player toEntity(PlayerExchange playerExchange) {
-    return Player.builder().id(playerExchange.getId()).name(playerExchange.getName()).ranking(playerExchange.getRanking()).build();
+    return Player.builder().id(playerExchange.getId()).name(playerExchange.getName()).email(playerExchange.getEmail()).ranking(playerExchange.getRanking()).build();
   }
 }
